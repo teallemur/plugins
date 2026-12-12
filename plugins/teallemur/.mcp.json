@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "teallemur": {
+      "type": "http",
+      "url": "https://mcp.teallemur.com/mcp",
+      "oauth": {
+        "clientId": "teallemur-claude-code"
+      }
+    }
+  }
+}

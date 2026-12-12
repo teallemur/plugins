@@ -1,0 +1,62 @@
+name: Sync skill
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-skill
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          ref: main
+
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - id: update
+        name: Copy the skill from the tool's newest release
+        env:
+          SKILL_SOURCE_REPO: ${{ vars.SKILL_SOURCE_REPO }}
+        run: node scripts/sync-skill.mjs --update
+
+      # A pull request opened with GITHUB_TOKEN starts no workflows, so this
+      # starts the check on its branch.
+      - name: Open a pull request when the skill changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.update.outputs.tag }}
+        run: |
+          if [ -z "$(git status --porcelain -- plugins/teallemur/skills)" ]; then
+            echo "The skill is the same as in $TAG. Nothing to do."
+            exit 0
+          fi
+          branch="sync-skill-$TAG"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            echo "$branch exists already; its pull request is open or was closed by a person."
+            exit 0
+          fi
+          git switch -c "$branch"
+          git add plugins/teallemur/skills skill-source.json
+          git -c user.name="Teal Lemur" -c user.email="noreply@teallemur.com" commit -m "Update the skill to $TAG"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "Update the skill to $TAG" --body "Copies \`skills/teallemur/\` from the \`teallemur\` tool's $TAG release, byte for byte, and records the release in \`skill-source.json\`.
+
+          Before merging: raise the version in both manifests and add its changelog entry, then run the evaluations with and without the plugin and record the scores here."
+          gh workflow run check.yml --ref "$branch"

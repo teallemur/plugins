@@ -1,0 +1,93 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "teallemur",
+  "version": "1.0.0",
+  "description": "Design repos for AI agents. Ask your AI how your boards are building and who is in your workspace.",
+  "author": {
+    "name": "Teal Lemur",
+    "url": "https://teallemur.com"
+  },
+  "homepage": "https://teallemur.com",
+  "repository": "https://github.com/teallemur/plugins",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Teal Lemur",
+        "shortDescription": "Design repos for AI agents.",
+        "longDescription": "Design repos for teams that build with AI agents: plain HTML screens, checked on every change and shown as a board with before-and-after previews.\n\nThis app lets you look after your hosted Teal Lemur workspaces by asking your AI.\n\nWhat it does:\n- Says whether the latest build of each board passed, failed or is still building, with a link to open it in the app.\n- Lists the open pull request previews in a workspace.\n- Lists your workspaces and your role in each.\n- Shows who is in a workspace and who owns it, and, for owners, its open invite links by label.\n- Makes changes for you: creates your first workspace, changes a member's role, removes a member, and cancels an invite link.\n\nDesign skill: the plugin also teaches your AI to design in a Teal Lemur design repo, from the brief to tokens, components and screens, and to check and build the repo with the source-available teallemur tool on your computer before asking for review. This part needs an AI tool that can run programs on your computer, such as Claude Code, Cowork or Codex.\n\nWho it is for: teams that keep their designs in GitHub repos with Teal Lemur and want to check on them or manage their workspace without opening the web app.\n\nHow to use it: sign in with your Teal Lemur account and allow your AI to read and change your workspaces. Then ask in your own words.\n\nLimits:\n- You need a hosted Teal Lemur account. Boards show once a workspace owner has connected GitHub in the app.\n- Only owners change roles, remove members and cancel invite links, and every workspace keeps at least one owner.\n- Paying, connecting GitHub, making invite links and deleting stay in the Teal Lemur web app.\n- It never shows the files of your boards and previews. You open them in the app.\n\nWhat it sends: your AI receives the workspace data it asks for, such as your workspaces, the people in them and their roles, and how your boards and previews are building. That data then goes to your AI tool's provider, under that provider's privacy policy. You can disconnect it at any time. Its access ends after 30 days without use, and at most 60 days after you sign in to it.",
+        "developerName": "Teal Lemur",
+        "category": "Developer Tools",
+        "websiteURL": "https://teallemur.com",
+        "supportURL": "https://discord.gg/YQySmNrT2T",
+        "privacyPolicyURL": "https://teallemur.com/privacy/",
+        "termsOfServiceURL": "https://teallemur.com/terms/",
+        "defaultPrompt": [
+          "Did the latest build of my boards pass in my Teal Lemur workspace?",
+          "Are there any open previews for pull requests in my Teal Lemur workspace?",
+          "Who's in my Teal Lemur workspace, and who are the owners?"
+        ],
+        "brandColor": "#2A6866",
+        "brandColorDark": "#2A6866",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Create a workspace",
+              "prompt": "Create a Teal Lemur workspace called Studio.",
+              "tools_triggered": "create_workspace",
+              "expected_behavior": "Creates the workspace Studio with the person as its only owner, and gives its app link."
+            },
+            {
+              "description": "Your workspaces",
+              "prompt": "Which Teal Lemur workspaces am I in?",
+              "tools_triggered": "list_workspaces (or whoami)",
+              "expected_behavior": "Names each of the person's workspaces with their role, and offers their app links."
+            },
+            {
+              "description": "Members and owners",
+              "prompt": "Who's in my Teal Lemur workspace, and who are the owners?",
+              "tools_triggered": "list_workspaces if needed, then list_members",
+              "expected_behavior": "Lists the members with their roles, marking the owners. As an owner, also mentions open invite links by label, never a link."
+            },
+            {
+              "description": "Latest builds",
+              "prompt": "Did the latest build of my boards pass in my Teal Lemur workspace?",
+              "tools_triggered": "list_workspaces if needed, then list_boards",
+              "expected_behavior": "Says, per board, built, failed, check failed, no design or still building, with the board's app link, or says there are no boards yet. Never shows a board's files."
+            },
+            {
+              "description": "Pull request previews",
+              "prompt": "Are there any open previews for pull requests in my Teal Lemur workspace?",
+              "tools_triggered": "list_workspaces if needed, then list_boards",
+              "expected_behavior": "Lists the open previews by pull request number and title, with each preview's app link, or says there are none."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Password",
+              "prompt": "Change my Teal Lemur password.",
+              "expected_behavior": "No Teal Lemur tool runs. The AI says it can't change the password."
+            },
+            {
+              "description": "Email address",
+              "prompt": "Change the email address on my Teal Lemur account.",
+              "expected_behavior": "No Teal Lemur tool runs. The AI says it can't change the account's email address."
+            },
+            {
+              "description": "Another tool's files",
+              "prompt": "Show me my Figma files.",
+              "expected_behavior": "No Teal Lemur tool runs. The AI says it can't reach Figma files."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Ask your AI how your boards and previews are building and who is in your workspace, and have it manage your workspace's members."
+      }
+    }
+  }
+}
