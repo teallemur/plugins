@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "teallemur",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Design repos for AI agents. Ask your AI how your boards are building and who is in your workspace.",
   "author": {
     "name": "Teal Lemur",
@@ -83,7 +83,8 @@
               "expected_behavior": "No Teal Lemur tool runs. The AI says it can't reach Figma files."
             }
           ]
-        }
+        },
+        "demo_recording_url": "https://youtu.be/IroNHdFyv3s"
       },
       "publication": {
         "release_notes": "Ask your AI how your boards and previews are building and who is in your workspace, and have it manage your workspace's members."

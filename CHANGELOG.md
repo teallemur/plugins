@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+- The Claude plugin no longer carries an icon file. The directory shows Teal
+  Lemur's icon on its listing.
+- The ChatGPT package links a video of the plugin at work in Codex, for app
+  review.
+
 ## 1.0.0
 
 - The Teal Lemur plugin for Claude, Claude Code, ChatGPT and Codex. It
