@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "teallemur": {
+      "type": "streamable-http",
+      "url": "https://mcp.teallemur.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://auth.teallemur.com/realms/teallemur/protocol/openid-connect/auth",
+            "tokenUrl": "https://auth.teallemur.com/realms/teallemur/protocol/openid-connect/token",
+            "client": {
+              "mode": "provided",
+              "clientId": "teallemur-chatgpt"
+            }
+          }
+        }
+      }
+    }
+  }
+}

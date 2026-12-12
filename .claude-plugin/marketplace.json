@@ -1,0 +1,15 @@
+{
+  "name": "teallemur",
+  "owner": {
+    "name": "Teal Lemur",
+    "url": "https://teallemur.com"
+  },
+  "description": "The Teal Lemur plugin for Claude Code.",
+  "plugins": [
+    {
+      "name": "teallemur",
+      "source": "./plugins/teallemur",
+      "description": "Design repos for AI agents. Ask your AI how your boards are building and who is in your workspace."
+    }
+  ]
+}
