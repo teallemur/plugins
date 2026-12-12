@@ -1,7 +1,7 @@
 {
   "name": "teallemur",
   "displayName": "Teal Lemur",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Design repos for AI agents. Ask your AI how your boards are building and who is in your workspace.",
   "author": {
     "name": "Teal Lemur",
@@ -10,7 +10,6 @@
   "homepage": "https://teallemur.com",
   "repository": "https://github.com/teallemur/plugins",
   "license": "MIT",
-  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://teallemur.com/help/agents.md",
   "supportUrl": "https://discord.gg/YQySmNrT2T",
   "privacyPolicyUrl": "https://teallemur.com/privacy/",
