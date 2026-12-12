@@ -49,8 +49,8 @@ codex mcp login teallemur --scopes read,manage
 
 [`evals`](evals) holds test cases for the design skill, in the format
 `claude plugin eval` runs. They sit outside the plugin folder, so they don't
-ship with the plugin. Each case works in a small design repo for Harbor, a
-made-up notes app, and needs no Teal Lemur account.
+ship with the plugin. Each case works in an empty folder or in a small design
+repo for Harbor, a made-up notes app, and needs no Teal Lemur account.
 
 Run them with Claude Code from the repo root. Each case also runs without the
 plugin, so the report shows what the plugin adds. Results go to
