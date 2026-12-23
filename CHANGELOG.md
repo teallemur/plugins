@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.0
+
+- The design skill teaches your AI to write a design repo **as pieces**: words,
+  colours and shared parts are each written once. You click through the result
+  and see each update as a short list of changes. New design repos start this
+  way. Design repos you already have stay as they are.
+- A new design repo stops at the brief until you agree it.
+- For a repo written as pieces, your AI can also run `teallemur look`. It takes
+  pictures of your designs with a browser that is already on your computer.
+- It is the skill from the tool's `v0.18.2` release. A repo written as pieces
+  needs version 0.18 or later of the tool.
+
 ## 1.0.1
 
 - The Claude plugin no longer carries an icon file. The directory shows Teal

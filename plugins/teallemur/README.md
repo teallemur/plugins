@@ -22,7 +22,7 @@ The design skill needs no sign-in.
 ## What it runs, sends and fetches
 
 - **Sends:** the plugin connects to one server, `https://mcp.teallemur.com/mcp`. What your AI receives from it is in "What it sends" above.
-- **Runs:** the design skill runs the source-available `teallemur` tool on your computer, `teallemur check` and `teallemur build`, in the design repo you work in. Your design repo pins the tool's version and installs it from npm with its other packages; the plugin installs nothing. This needs an AI tool that can run programs on your computer, such as Claude Code or Cowork.
+- **Runs:** the design skill runs the source-available `teallemur` tool on your computer, `teallemur check`, `teallemur build` and `teallemur look`, in the design repo you work in. `teallemur look` takes pictures of your designs with a browser that is already on your computer. Your design repo pins the tool's version and installs it from npm with its other packages; the plugin installs nothing. This needs an AI tool that can run programs on your computer, such as Claude Code or Cowork.
 - **Fetches:** nothing else. The skill has no web addresses in it.
 
 ## Help
