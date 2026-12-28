@@ -12,8 +12,15 @@
             "tokenUrl": "https://auth.teallemur.com/realms/teallemur/protocol/openid-connect/token",
             "client": {
               "mode": "provided",
-              "clientId": "teallemur-chatgpt"
-            }
+              "clientId": "teallemur-chatgpt",
+              "tokenEndpointAuthMethod": "client_secret_basic"
+            },
+            "baseScopes": [
+              "openid",
+              "email",
+              "read",
+              "manage"
+            ]
           }
         }
       }
