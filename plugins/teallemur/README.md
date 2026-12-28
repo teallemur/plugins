@@ -4,7 +4,7 @@ Design repos for teams that build with AI agents: plain HTML screens, checked on
 
 This app lets you look after your hosted Teal Lemur workspaces and gifts by asking your AI. Ask whether the latest build of your boards passed, which pull requests have open previews, who is in a workspace and who owns it, or which gifts of a Teal Lemur plan you gave or were sent. Your AI can also make changes for you: create your first workspace, change a member's role, remove a member, invite someone by email, or cancel an invite.
 
-For gifts, your AI can accept or decline one sent to you, stop a repeating one, and cancel or resend one you gave that nobody has answered. Accepting a gift charges the giver's saved card.
+For gifts, your AI can decline one sent to you, stop a repeating one, and cancel or resend one you gave that nobody has answered. It can also accept one sent to you, which charges the giver's saved card. In ChatGPT, you accept a gift in the Teal Lemur app instead.
 
 Design skill: the plugin also teaches your AI to design in a Teal Lemur design repo, from the brief to tokens, components and screens, and to check and build the repo with the source-available teallemur tool on your computer before asking for review. This part needs an AI tool that can run programs on your computer, such as Claude Code, Cowork or Codex.
 

@@ -17,7 +17,7 @@
 - The listing and the README describe what Teal Lemur's server can now do: your
   AI can invite someone to a workspace by email, and list, accept, decline,
   stop, cancel and resend gifts of a Teal Lemur plan. Accepting a gift charges
-  the giver's saved card.
+  the giver's saved card. In ChatGPT, you accept a gift in the Teal Lemur app.
 - The ChatGPT package names the access it asks for and how it signs in, which
   OpenAI needs to read the server's tools.
 - For how long your AI's access lasts, the listing and the README point to the
