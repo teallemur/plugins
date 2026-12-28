@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "teallemur",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Design repos for AI agents. Ask your AI how your boards are building and who is in your workspace.",
   "author": {
     "name": "Teal Lemur",
@@ -15,7 +15,7 @@
       "interface": {
         "displayName": "Teal Lemur",
         "shortDescription": "Design repos for AI agents.",
-        "longDescription": "Design repos for teams that build with AI agents: plain HTML screens, checked on every change and shown as a board with before-and-after previews.\n\nThis app lets you look after your hosted Teal Lemur workspaces by asking your AI.\n\nWhat it does:\n- Says whether the latest build of each board passed, failed or is still building, with a link to open it in the app.\n- Lists the open pull request previews in a workspace.\n- Lists your workspaces and your role in each.\n- Shows who is in a workspace and who owns it, and, for owners, its open invite links by label.\n- Makes changes for you: creates your first workspace, changes a member's role, removes a member, and cancels an invite link.\n\nDesign skill: the plugin also teaches your AI to design in a Teal Lemur design repo, from the brief to tokens, components and screens, and to check and build the repo with the source-available teallemur tool on your computer before asking for review. This part needs an AI tool that can run programs on your computer, such as Claude Code, Cowork or Codex.\n\nWho it is for: teams that keep their designs in GitHub repos with Teal Lemur and want to check on them or manage their workspace without opening the web app.\n\nHow to use it: sign in with your Teal Lemur account and allow your AI to read and change your workspaces. Then ask in your own words.\n\nLimits:\n- You need a hosted Teal Lemur account. Boards show once a workspace owner has connected GitHub in the app.\n- Only owners change roles, remove members and cancel invite links, and every workspace keeps at least one owner.\n- Paying, connecting GitHub, making invite links and deleting stay in the Teal Lemur web app.\n- It never shows the files of your boards and previews. You open them in the app.\n\nWhat it sends: your AI receives the workspace data it asks for, such as your workspaces, the people in them and their roles, and how your boards and previews are building. That data then goes to your AI tool's provider, under that provider's privacy policy. You can disconnect it at any time. Its access ends after 30 days without use, and at most 60 days after you sign in to it.",
+        "longDescription": "Design repos for teams that build with AI agents: plain HTML screens, checked on every change and shown as a board with before-and-after previews.\n\nThis app lets you look after your hosted Teal Lemur workspaces and gifts by asking your AI.\n\nWhat it does:\n- Says whether the latest build of each board passed, failed or is still building, with a link to open it in the app.\n- Lists the open pull request previews in a workspace.\n- Lists your workspaces and your role in each.\n- Shows who is in a workspace and who owns it, and, for owners, its open invites by email address or label.\n- Lists gifts of a Teal Lemur plan that you gave or were sent.\n- Makes changes for you: creates your first workspace, changes a member's role, removes a member, invites someone by email, and cancels an invite.\n- Manages gifts for you: declines one sent to you, stops a repeating one, and cancels or resends one you gave that nobody has answered.\n\nDesign skill: the plugin also teaches your AI to design in a Teal Lemur design repo, from the brief to tokens, components and screens, and to check and build the repo with the source-available teallemur tool on your computer before asking for review. This part needs an AI tool that can run programs on your computer, such as Claude Code, Cowork or Codex.\n\nWho it is for: teams that keep their designs in GitHub repos with Teal Lemur and want to check on them or manage their workspace without opening the web app.\n\nHow to use it: sign in with your Teal Lemur account and allow your AI to read and change your workspaces and gifts. Then ask in your own words.\n\nLimits:\n- You need a hosted Teal Lemur account. Boards show once a workspace owner has connected GitHub in the app.\n- Only owners change roles, remove members, invite people and cancel invites, and every workspace keeps at least one owner.\n- Paying, sending or accepting a gift, connecting GitHub, making invite links and deleting a workspace or an account stay in the Teal Lemur web app.\n- It never shows the files of your boards and previews. You open them in the app.\n\nWhat it sends: your AI receives the data it asks for, such as your workspaces, the people in them and their roles, open invites, how your boards and previews are building, and your gifts and who they are from and to. That data then goes to your AI tool's provider, under that provider's privacy policy. You can disconnect it at any time. Its access also ends by itself after a while; Teal Lemur's privacy policy says how long: https://teallemur.com/privacy/",
         "developerName": "Teal Lemur",
         "category": "Developer Tools",
         "websiteURL": "https://teallemur.com",
@@ -51,7 +51,7 @@
               "description": "Members and owners",
               "prompt": "Who's in my Teal Lemur workspace, and who are the owners?",
               "tools_triggered": "list_workspaces if needed, then list_members",
-              "expected_behavior": "Lists the members with their roles, marking the owners. As an owner, also mentions open invite links by label, never a link."
+              "expected_behavior": "Lists the members with their roles, marking the owners. As an owner, also mentions open invites by address or label, never an invite's link."
             },
             {
               "description": "Latest builds",
@@ -84,10 +84,12 @@
             }
           ]
         },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments. People pay in the Teal Lemur web app.",
         "demo_recording_url": "https://youtu.be/IroNHdFyv3s"
       },
       "publication": {
-        "release_notes": "Ask your AI how your boards and previews are building and who is in your workspace, and have it manage your workspace's members."
+        "release_notes": "Your AI can now invite someone to your workspace by email. It can also list, decline, stop, cancel and resend gifts of a Teal Lemur plan. The design skill now teaches your AI to write a design repo as pieces: words, colours and shared parts are each written once, and you see each update as a short list of changes. New design repos start this way."
       }
     }
   }

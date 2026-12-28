@@ -14,6 +14,21 @@ feedback as PR comments, and approves by merging. You never merge.
 This skill is the method. The longer checklists and templates are in
 [reference.md](reference.md).
 
+## Which kind of repo
+
+A design repo is written in one of two ways. `schemaVersion` in `design.json`
+says which:
+
+- **No `design.json` yet: a new repo.** Write it as pieces, unless its owner asks
+  for a repo of screens.
+- **2: written as pieces.** Follow [pieces.md](pieces.md) for how files are laid
+  out and written, for options, and for the checks. From this skill the flow,
+  tokens, quality bar, review request, and scope and safety still apply; the repo
+  layout, components and screens sections don't.
+- **1: a repo of screens,** which the rest of this skill describes.
+
+Don't move a repo from one to the other unless its owner asked for it.
+
 ## Read first
 
 1. The design repo's `AGENTS.md`: its house rules.
